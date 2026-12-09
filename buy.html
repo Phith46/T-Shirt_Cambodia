@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ហាងអាវបុរស | ទំនាក់ទំនង និងផលិតផល</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700;800&display=swap"
+    rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --blue-pill: #0000ff;
+      --dark-hero: #131c26;
+      --ink-dark: #111827;
+      --ink-muted: #5f6672;
+      --amber-badge: #593b14;
+      --amber-text: #f5b942;
+      --amber-btn: #d97706;
+      --amber-btn-hover: #b45309;
+      --card-border: #d1d5db;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Kantumruy Pro", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-dark);
+      line-height: 1.6;
+    }
+
+    .showcase-section {
+      max-width: 1160px;
+      margin: 24px auto 64px;
+      padding: 0 24px;
+    }
+
+    .category-banner-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .category-pill {
+      background-color: var(--blue-pill);
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 700;
+      padding: 10px 48px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .shirts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .shirt-card {
+      background-color: var(--white);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .shirt-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .shirt-thumb {
+      width: 100%;
+      height: 200px;
+      max-width: 240px;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #f3f4f6;
+      margin-bottom: 12px;
+    }
+
+    .shirt-thumb img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shirt-caption {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    /* តម្លៃ */
+    .shirt-price {
+      font-size: 19px;
+      font-weight: 800;
+      color: #d97706;
+      margin-bottom: 10px;
+    }
+
+    /* ជម្រើសទំហំ (Size) */
+    .size-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .size-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+
+    .size-btn {
+      min-width: 34px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .size-btn:hover {
+      border-color: #0000ff;
+    }
+
+    .size-btn.active {
+      background-color: #131c26;
+      color: #ffffff;
+      border-color: #131c26;
+    }
+
+    /* ប៊ូតុងទិញ */
+    .buy-btn {
+      width: 100%;
+      max-width: 240px;
+      background-color: #ffa200;
+      color: #111827;
+      border: 2px solid #2b2927;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #2b2927;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+
+    .buy-btn:hover {
+      background-color: #ffb129;
+    }
+
+    .buy-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #2b2927;
+    }
+
+    /* ==================== SECTION 2: CONTACT & SUPPORT ==================== */
+    .contact-hero {
+      background-color: var(--dark-hero);
+      color: var(--white);
+      padding: 52px 24px 96px;
+    }
+
+    .contact-hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .location-badge {
+      display: inline-block;
+      background-color: var(--amber-badge);
+      color: var(--amber-text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .contact-hero h1 {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .contact-hero p {
+      color: #cbd5e1;
+      font-size: 15.5px;
+      max-width: 720px;
+    }
+
+    .contact-container {
+      max-width: 1120px;
+      margin: -56px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 28px;
+    }
+
+    .info-card {
+      background-color: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #eef1f5;
+    }
+
+    .info-card h2 {
+      font-size: 21px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 24px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #ea580c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .contact-detail {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 22px 0;
+    }
+
+    .delivery-heading {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .delivery-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .form-grid-2 .form-field {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #0f172a;
+      background-color: var(--white);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--amber-btn);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--amber-btn);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--amber-btn-hover);
+    }
+
+    .feedback-msg {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #15803d;
+      display: none;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 900px) {
+      .shirts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-container {
+        grid-template-columns: 1fr;
+        margin-top: -42px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .shirts-grid,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .category-pill {
+        width: 100%;
+        padding: 10px 24px;
+      }
+
+      .contact-hero h1 {
+        font-size: 32px;
+      }
+    }
+
+/* footer */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans Khmer", system-ui, -apple-system, sans-serif;
+  background-color: #f5f5f7;
+  color: #1e1e24;
+  padding: 24px;
+}
+header{
+    background-color: #30005a;
+    padding: 10px 0;
+    border-bottom: 2px solid #00ddff;
+    border-radius: 5px;
+    width: 100%;
+    position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+}
+.menu{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.menu h1{
+  font-size: 2.23rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #99ff7f 50%, #f3f7fe 50%, #facc15 50%, #ff5bd1 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.menu h1{
+    color: #ffffff;
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    text-shadow:
+      0 0 6px #fffb00,
+      0 0 12px #f18bff;
+  }
+  to {
+    text-shadow:
+      0 0 12px #00e5ff,
+      0 0 24px #9dff00,
+      0 0 36px #f83838;
+  }
+}
+.Navbar{
+    display: flex;
+    gap: 23px;
+    
+}
+.Navbar span {
+    color: #ff0000;
+    font-size: 16px;
+    font-weight: bold;
+}
+.Navbar span:hover {
+    color: #ffffff;
+    font-size: 15px;
+}
+.Navbar ul{
+    display: flex;
+    gap: 25px;
+}
+.Navbar ul li{
+    list-style: none;
+}
+.Navbar ul li a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+}
+.Navbar ul li a:hover{
+    color: #00ddff;
+}
+.login a{
+    background-color: #ff0000;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: 'Arial', sans-serif;
+    font-style: italic;
+}
+.login a:hover{
+    color: #fff200;
+}
+.search {
+    display: flex;
+    align-items: center;
+    margin-left: 72%;
+    gap: 5px;
+}
+.search input[type="text"] {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+.search button {
+    background-color: #ff0000;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.search button:hover {
+    background-color: #00ddff;
+}
+  </style>
+
+</head>
+<body>
+
+  <header>
+        <div class="menu">
+            <h1>T-Shirt Cambodai</h1>
+            <div class="Navbar">
+                <ul>
+                    <li><a href="index.html"><span class="menu1">EXPLOR</span></a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="product.html">PRODUCT</a></li>
+                    <li><a href="shop.html">SHOP</a></li>
+                </ul>
+            </div>
+            <div class="login">
+                <a href="#login.html">Login</a>
+            </div>
+        </div>
+        <div class="search">
+            <input type="text" placeholder="Search...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </header>
+
+
+  <section class="showcase-section" aria-label="បញ្ជីអាវបុរស">
+    <div class="category-banner-wrap">
+      <div class="category-pill">អាវបុរស</div>
+    </div>
+
+    <div class="shirts-grid">
+      <!-- 1 -->
+      <article class="shirt-card" data-name="អាវសាច់អុកស្វត ២០២៦" data-price="$18">
+        <div class="shirt-thumb">
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80" alt="អាវសាច់អុកស្វត ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់អុកស្វត ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $18</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- 2 -->
+      <article class="shirt-card" data-name="អាវសាច់ក្រណាត់លីនីន ២០២៦" data-price="$22">
+        <div class="shirt-thumb">
+          <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80" alt="អាវសាច់ក្រណាត់លីនីន ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ក្រណាត់លីនីន ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $22</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- 3 -->
+      <article class="shirt-card" data-name="អាវប៉ូឡូបុរស ២០២៦" data-price="$15">
+        <div class="shirt-thumb">
+          <img src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=600&q=80" alt="អាវប៉ូឡូបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវប៉ូឡូបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $15</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- 4 -->
+      <article class="shirt-card" data-name="អាវយឺតសាច់កប្បាស ២០២៦" data-price="$12">
+        <div class="shirt-thumb">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="អាវយឺតសាច់កប្បាស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវយឺតសាច់កប្បាស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $12</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- 5 -->
+      <article class="shirt-card" data-name="អាវក្រៅបុរសទាន់សម័យ ២០២៦" data-price="$35">
+        <div class="shirt-thumb">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" alt="អាវក្រៅបុរសទាន់សម័យ ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវក្រៅបុរសទាន់សម័យ ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $35</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- 6 -->
+      <article class="shirt-card" data-name="អាវការិយាល័យបុរស ២០២៦" data-price="$20">
+        <div class="shirt-thumb">
+          <img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=600&q=80" alt="អាវការិយាល័យបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវការិយាល័យបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $20</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- 7 -->
+      <article class="shirt-card" data-name="អាវហ៊ូឌីបុរស ២០២៦" data-price="$28">
+        <div class="shirt-thumb">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" alt="អាវហ៊ូឌីបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវហ៊ូឌីបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $28</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- 8 -->
+      <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$25">
+        <div class="shirt-thumb">
+          <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=600&q=80" alt="អាវសាច់ដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមនារី ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $25</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- 9 -->
+      <article class="shirt-card" data-name="អាវកីឡាបុរស ២០២៦" data-price="$14">
+        <div class="shirt-thumb">
+          <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80" alt="អាវកីឡាបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវកីឡាបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $14</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- NEW 10 -->
+      <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$24">
+        <div class="shirt-thumb">
+          <img src="Image/images (1).jpg" alt="អាវសាច់ដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $24</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- NEW 11 -->
+      <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$26">
+        <div class="shirt-thumb">
+          <img src="Image/image4.png" alt="អាវសាច់ដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $26</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- NEW 12 -->
+      <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$23">
+        <div class="shirt-thumb">
+          <img src="Image/download.jpg" alt="អាវសាច់ដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $23</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- NEW 13 -->
+      <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$25">
+        <div class="shirt-thumb">
+          <img src="Image/images13.jpg" alt="អាវសាច់ដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $25</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- NEW 14 -->
+      <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$27">
+        <div class="shirt-thumb">
+          <img src="Image/images22.jpg" alt="អាវសាច់ដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $27</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+      <!-- NEW 15 -->
+      <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$29">
+        <div class="shirt-thumb">
+          <img src="Image/images21.jpg" alt="អាវសាច់ដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $29</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+       <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$29">
+        <div class="shirt-thumb">
+          <img src="Image/images17.jpg" alt="អាវសាច់ដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $29</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+       <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$29">
+        <div class="shirt-thumb">
+          <img src="Image/images (10).jpg" alt="ខោសាច់ដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $29</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+       <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$29">
+        <div class="shirt-thumb">
+          <img src="Image/images (11)..jpg" alt="ខោដេនីមបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $29</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+       <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$29">
+        <div class="shirt-thumb">
+          <img src="Image/images (5).jpg" alt="អាវកីឡាបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $29</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+       <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$29">
+        <div class="shirt-thumb">
+          <img src="Image/images (8).jpg" alt="អាវកីឡាបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $29</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+
+       <article class="shirt-card" data-name="អាវសាច់ដេនីមបុរស ២០២៦" data-price="$29">
+        <div class="shirt-thumb">
+          <img src="Image/images (4).jpg" alt="អាវកីឡាបុរស ២០២៦" />
+        </div>
+        <div class="shirt-caption">អាវសាច់ដេនីមបុរស ២០២៦</div>
+        <div class="shirt-price">តម្លៃ៖ $29</div>
+        <div class="size-row">
+          <span class="size-label">ទំហំ៖</span>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn active" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button type="button" class="buy-btn" onclick="buyShirt(this)">🛒 ទិញឥឡូវនេះ</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== ផ្នែកទី២៖ ទំនាក់ទំនង និងផ្ញើសារ ==================== -->
+  <section id="contact-area" aria-label="ទំនាក់ទំនងហាងអាវបុរស">
+    <div class="contact-hero">
+      <div class="contact-hero-inner">
+        <span class="location-badge">ហាងអាវបុរស • រាជធានីភ្នំពេញ, កម្ពុជា</span>
+        <h1>ទំនាក់ទំនងមកកាន់យើង</h1>
+        <p>
+          មានសំណួរអំពីទំហំអាវបុរស ការដឹកជញ្ជូនទូទាំងប្រទេសកម្ពុជា ឬការកុម្ម៉ង់អាវច្រើន?
+          សូមផ្ញើសារមកកាន់យើង ក្រុមការងារនឹងឆ្លើយតបជូនយ៉ាងឆាប់រហ័ស។
+        </p>
+      </div>
+    </div>
+
+
+    <br>
+    <br>
+    <br>
+    <div class="contact-container">
+      <!-- កាតព័ត៌មានហាង -->
+      <aside class="info-card">
+        <h2>ព័ត៌មានហាង និងសេវាគាំទ្រ</h2>
+
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">ទីតាំងហាង</div>
+            <div class="contact-detail">ផ្លូវលេខ ៣១៥ ខណ្ឌទួលគោក រាជធានីភ្នំពេញ កម្ពុជា</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">ទូរសព្ទ និងតេឡេក្រាម</div>
+            <div class="contact-detail">+855 12 345 678 (ច័ន្ទ–សៅរ៍, ម៉ោង 9:00 AM – 6:00 PM)</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">អ៊ីមែល</div>
+            <div class="contact-detail">pt120@t-shirt-kh.com</div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="delivery-heading">ការដឹកជញ្ជូន និងការកុម្ម៉ង់ពិសេស</div>
+        <p class="delivery-desc">
+          ដឹកជញ្ជូនភ្លាមៗក្នុងថ្ងៃតែមួយនៅភ្នំពេញ និង ១–៣ ថ្ងៃធ្វើការទៅតាមបណ្តាខេត្ត។
+          ការកុម្ម៉ង់អាវបុរសបោះដុំ ឬប៉ាក់/ពុម្ពតាមតម្រូវការ ចាប់ពី ១០ អាវឡើងទៅ។
+        </p>
+      </aside>
+
+      <!-- កាតទម្រង់ផ្ញើសារ -->
+      <div class="info-card">
+        <h2>ផ្ញើសារមកកាន់យើង</h2>
+
+        <form id="khmerContactForm" onsubmit="submitKhmerForm(event)">
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="fullName">ឈ្មោះពេញ *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="ចាន់ សុខា" required />
+            </div>
+
+            <div class="form-field">
+              <label for="phoneOrEmail">លេខទូរសព្ទ ឬ អ៊ីមែល *</label>
+              <input type="text" id="phoneOrEmail" name="phoneOrEmail" placeholder="012 345 678 ឬ name@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="topicSelect">ប្រធានបទ *</label>
+              <select id="topicSelect" name="topicSelect" required>
+                <option value="">ជ្រើសរើសប្រធានបទ...</option>
+                <option value="កុម្ម៉ង់ទិញអាវបុរស">កុម្ម៉ង់ទិញអាវបុរស</option>
+                <option value="សាកសួរទំហំអាវ (Size)">សាកសួរទំហំអាវ (Size)</option>
+                <option value="កុម្ម៉ង់បោះដុំ / ប៉ាក់ឈ្មោះ">កុម្ម៉ង់បោះដុំ / ប៉ាក់ឈ្មោះ</option>
+                <option value="ការដឹកជញ្ជូន និងប្តូរអាវ">ការដឹកជញ្ជូន និងប្តូរអាវ</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="provinceSelect">រាជធានី / ខេត្ត</label>
+              <select id="provinceSelect" name="provinceSelect">
+                <option value="រាជធានីភ្នំពេញ" selected>រាជធានីភ្នំពេញ</option>
+                <option value="សៀមរាប">សៀមរាប</option>
+                <option value="បាត់ដំបង">បាត់ដំបង</option>
+                <option value="កំពង់ចាម">កំពង់ចាម</option>
+                <option value="ព្រះសីហនុ">ព្រះសីហនុ</option>
+                <option value="ខេត្តផ្សេងៗ">ខេត្តផ្សេងៗ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="msgTextarea">សាររបស់អ្នក *</label>
+            <textarea
+              id="msgTextarea"
+              name="msgTextarea"
+              placeholder="ប្រាប់យើងអំពីម៉ូតអាវបុរស ចំនួន ទំហំ (S, M, L, XL) ឬលេខកុម្ម៉ង់..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span>➤</span>
+            <span>ផ្ញើសារ</span>
+          </button>
+
+          <div id="feedbackMsg" class="feedback-msg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+  
+
+    <footer class="tc-footer">
+  <div class="tc-footer-container">
+    <!-- Brand & About -->
+    <div class="tc-footer-col tc-brand">
+      <h2 class="tc-logo">T-SHIRT <span>CAMBODIA</span></h2>
+      <p class="tc-desc">
+        Premium cotton streetwear and custom-printed tees crafted in Phnom Penh. Designed for everyday comfort in tropical weather.
+      </p>
+      <div class="tc-socials">
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="TikTok">TT</a>
+        <a href="#" aria-label="Telegram">TG</a>
+      </div>
+    </div>
+
+    <!-- Shop Links -->
+    <div class="tc-footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Oversized Tees</a></li>
+        <li><a href="#">Khmer Heritage Collection</a></li>
+        <li><a href="#">Custom Bulk Printing</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Customer Support -->
+    <div class="tc-footer-col">
+      <h3>Support &amp; Info</h3>
+      <ul>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">Phnom Penh Same-Day Delivery</a></li>
+        <li><a href="#">25 Provinces Shipping</a></li>
+        <li><a href="#">Exchange &amp; Return Policy</a></li>
+        <li><a href="#">Contact Us (Telegram)</a></li>
+      </ul>
+    </div>
+
+    <!-- Store Location & Newsletter -->
+    <div class="tc-footer-col">
+      <h3>Visit &amp; Subscribe</h3>
+      <p class="tc-address">
+        Street 240, Daun Penh, Phnom Penh, Cambodia<br />
+        Open Daily: 7:30 AM – 8:30 PM
+      </p>
+      <form class="tc-newsletter">
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit">Join</button>
+      </form>
+      <div class="tc-payments">
+        <span>We Accept:</span>
+        <div class="tc-badges">
+          <span class="badge">KHQR</span>
+          <span class="badge">ABA</span>
+          <span class="badge">Wing</span>
+          <span class="badge">COD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="tc-footer-bottom">
+    <p>&copy; 2026 T-Shirt Cambodia. All rights reserved.</p>
+    <div class="tc-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    // មុខងារជ្រើសរើសទំហំ (S, M, L, XL) លើកាតនីមួយៗ
+    function selectSize(btn) {
+      const sizeRow = btn.parentElement;
+      sizeRow.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    // មុខងារពេលចុចប៊ូតុង "ទិញឥឡូវនេះ"
+    function buyShirt(btn) {
+      const card = btn.closest(".shirt-card");
+      const shirtName = card.getAttribute("data-name");
+      const price = card.getAttribute("data-price");
+      const activeSizeBtn = card.querySelector(".size-btn.active");
+      const selectedSize = activeSizeBtn ? activeSizeBtn.textContent : "M";
+
+      const topic = document.getElementById("topicSelect");
+      const msg = document.getElementById("msgTextarea");
+      const feedback = document.getElementById("feedbackMsg");
+
+      topic.value = "កុម្ម៉ង់ទិញអាវបុរស";
+      msg.value = `ខ្ញុំចង់កុម្ម៉ង់ទិញ៖ ${shirtName}\nតម្លៃ៖ ${price}\nទំហំ៖ ${selectedSize}\nចំនួន៖ ១`;
+      feedback.style.display = "none";
+
+      document.getElementById("contact-area").scrollIntoView({ behavior: "smooth" });
+      msg.focus();
+    }
+
+    function submitKhmerForm(event) {
+      event.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const topic = document.getElementById("topicSelect").value;
+      const province = document.getElementById("provinceSelect").value;
+      const feedback = document.getElementById("feedbackMsg");
+
+      feedback.textContent = `សូមអរគុណ ${name}! សារទាក់ទងនឹង "${topic}" (${province}) ត្រូវបានផ្ញើដោយជោគជ័យ។`;
+      feedback.style.display = "block";
+      event.target.reset();
+    }
+  </script>
+
+
+</body>
+</html>

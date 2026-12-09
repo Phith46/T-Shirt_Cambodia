@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Shirt Cambodai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Noto Sans Khmer", system-ui, -apple-system, sans-serif;
+            background-color: #f5f5f7;
+            color: #1e1e24;
+            padding: 24px;
+            padding-top: 135px;
+        }
+
+        header {
+            background-color: #002228;
+            padding: 10px 0;
+            border-bottom: 2px solid #00ddff;
+            border-radius: 5px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .menu h1 {
+            font-size: 2.23rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #99ff7f 50%, #f3f7fe 50%, #facc15 50%, #ff5bd1 50%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: glowPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from {
+                text-shadow:
+                    0 0 6px #00ffea,
+                    0 0 12px #ffb4f9;
+            }
+            to {
+                text-shadow:
+                    0 0 12px #00e5ff,
+                    0 0 24px #9dff00,
+                    0 0 36px #f83838;
+            }
+        }
+
+        .Navbar {
+            display: flex;
+            gap: 23px;
+        }
+
+        .Navbar span {
+            color: #ff0000;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .Navbar span:hover {
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .Navbar ul {
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .Navbar ul li {
+            list-style: none;
+        }
+
+        .Navbar ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .Navbar ul li a:hover {
+            color: #00ddff;
+        }
+
+        .login a {
+            background-color: #ff0000;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            font-family: 'Arial', sans-serif;
+            font-style: italic;
+        }
+
+        .login a:hover {
+            color: #fff200;
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 20px 6px;
+            gap: 5px;
+        }
+
+        .search input[type="text"] {
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .search button {
+            background-color: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .search button:hover {
+            background-color: #00ddff;
+            color: #111;
+        }
+
+        .marquee-wrapper {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            background: #f8f9fa;
+            padding: 20px 0;
+            border-radius: 12px;
+        }
+
+        /* ជួររត់រូបភាពទៅឆ្វេង */
+        .marquee-track {
+            display: flex;
+            gap: 16px;
+            width: max-content;
+            will-change: transform;
+        }
+
+        /* កាតរូបភាពនីមួយៗ */
+        .marquee-item {
+            flex: 0 0 auto;
+            width: 240px;
+            height: 260px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .marquee-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Responsive សម្រាប់ទូរស័ព្ទ */
+        @media (max-width: 576px) {
+            body {
+                padding-top: 175px;
+            }
+
+            .marquee-item {
+                width: 170px;
+                height: 120px;
+            }
+        }
+
+        .page-layout {
+            max-width: 1280px;
+            margin: 0 auto 40px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* ផ្នែកខាងឆ្វេង */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .card-box {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 24px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        .card-box h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #111827;
+        }
+
+        .form-group {
+            margin-bottom: 13px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 11px 12px;
+            font-size: 0.98rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+        }
+
+        .btn-login {
+            margin-top: 6px;
+            background-color: #0d84ff;
+            color: #ffffff;
+            border: none;
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-login:hover {
+            background-color: #096dd9;
+        }
+
+        .btn-register {
+            margin-top: 8px;
+            background-color: #28a745;
+            color: #ffffff;
+            border: none;
+            padding: 10px 26px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-register:hover {
+            background-color: #218838;
+        }
+
+        .status-msg {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            min-height: 20px;
+            color: #0f766e;
+            font-weight: 500;
+        }
+
+        /* ផ្នែកខាងស្តាំ (បញ្ជីអាវ និងមួក) */
+        .products-panel {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 28px 24px 36px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eef0f3;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .user-badge {
+            font-size: 0.92rem;
+            color: #374151;
+            background: #f3f4f6;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .cart-btn {
+            background-color: #111827;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cart-btn:hover {
+            background-color: #1f2937;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px 24px;
+        }
+
+        .product-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .product-title {
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 14px;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img-box {
+            width: 155px;
+            height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f9fafb;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-price {
+            font-size: 1.02rem;
+            color: #1f2937;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .btn-add-cart {
+            background-color: #ffc107;
+            color: #111827;
+            border: none;
+            padding: 10px 22px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #e0a800;
+        }
+
+        .btn-add-cart:active {
+            transform: scale(0.97);
+        }
+
+        /* Modal សម្រាប់មើលកន្ត្រកអាវ និងមួក */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1100;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #4b5563;
+        }
+
+        .cart-list {
+            list-style: none;
+            max-height: 260px;
+            overflow-y: auto;
+            margin-bottom: 14px;
+        }
+
+        .cart-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e5e7eb;
+            font-size: 0.95rem;
+        }
+
+        .remove-item-btn {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .btn-clear {
+            width: 100%;
+            background: #111827;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .page-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tc-footer {
+            background-color: #111317;
+            color: #d1d5db;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 4rem 1.5rem 1.5rem;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tc-footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid #262a33;
+        }
+
+        .tc-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+            margin: 0 0 1rem;
+        }
+
+        .tc-logo span {
+            color: #e11d48;
+        }
+
+        .tc-desc {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #9ca3af;
+            margin: 0 0 1.25rem;
+        }
+
+        .tc-socials {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .tc-socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #1f232b;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .tc-socials a:hover {
+            background-color: #e11d48;
+            transform: translateY(-2px);
+        }
+
+        .tc-footer-col h3 {
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0 0 1.1rem;
+        }
+
+        .tc-footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tc-footer-col ul li {
+            margin-bottom: 0.65rem;
+        }
+
+        .tc-footer-col ul a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.2s ease;
+        }
+
+        .tc-footer-col ul a:hover {
+            color: #ffffff;
+        }
+
+        .tc-address {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #9ca3af;
+            margin: 0 0 1rem;
+        }
+
+        .tc-newsletter {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .tc-newsletter input {
+            flex: 1;
+            padding: 0.6rem 0.85rem;
+            border: 1px solid #2e333d;
+            border-radius: 6px;
+            background-color: #1a1d24;
+            color: #ffffff;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .tc-newsletter input:focus {
+            border-color: #e11d48;
+        }
+
+        .tc-newsletter button {
+            padding: 0.6rem 1.1rem;
+            border: none;
+            border-radius: 6px;
+            background-color: #e11d48;
+            color: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+            transition: background-color 0.2s ease;
+        }
+
+        .tc-newsletter button:hover {
+            background-color: #be123c;
+        }
+
+        .tc-payments span {
+            display: block;
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-bottom: 0.45rem;
+        }
+
+        .tc-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tc-badges .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            background-color: #1f232b;
+            border: 1px solid #2e333d;
+            color: #f3f4f6;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .tc-footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .tc-legal {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .tc-legal a {
+            color: #9ca3af;
+            text-decoration: none;
+        }
+
+        .tc-legal a:hover {
+            color: #ffffff;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .tc-footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .tc-footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .tc-footer-bottom {
+                flex-direction: column;
+                gap: 0.75rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="menu">
+            <h1>T-Shirt Cambodai</h1>
+            <div class="Navbar">
+                <ul>
+                    <li><a href="index.html"><span class="menu1">EXPLOR</span></a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="product.html">PRODUCT</a></li>
+                    <li><a href="shop.html">SHOP</a></li>
+                </ul>
+            </div>
+            <div class="login">
+                <a href="#login.html">Login</a>
+            </div>
+        </div>
+        <div class="search">
+            <input type="text" placeholder="Search...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </header>
+
+    <div class="container py-5">
+        <h3 class="text-center mb-4 fw-bold">រូបភាពរត់ទៅឆ្វេងដោយស្វ័យប្រវត្តិ</h3>
+
+        <div class="marquee-wrapper" id="marqueeWrapper">
+            <div class="marquee-track" id="marqueeTrack">
+                <!-- រូបភាពដើម -->
+                <div class="marquee-item">
+                    <img src="/Image/1.png" alt="រូបភាពទី ១">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images22.jpg" alt="រូបភាពទី ២">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images21.jpg" alt="រូបភាពទី ៣">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images13.jpg" alt="រូបភាពទី ៤">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images14.jpg" alt="រូបភាពទី ៥">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images15.jpg" alt="រូបភាពទី ៦">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images16.jpg" alt="រូបភាពទី ៧">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images17.jpg" alt="រូបភាពទី ៨">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images18.jpg" alt="រូបភាពទី ៩">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images19.jpg" alt="រូបភាពទី ១០">
+                </div>
+                <div class="marquee-item">
+                    <img src="/Image/images20.jpg" alt="រូបភាពទី ១១">
+                </div>
+            </div>
+        </div>
+
+        <!-- ប៊ូតុងបញ្ជាបន្ថែម (ប្រើ Bootstrap) -->
+        <div class="d-flex justify-content-center gap-2 mt-3">
+            <button class="btn btn-primary btn-sm" id="toggleBtn">ផ្អាក (Pause)</button>
+            <button class="btn btn-outline-secondary btn-sm" id="slowBtn">យឺត</button>
+            <button class="btn btn-outline-secondary btn-sm" id="fastBtn">លឿន</button>
+        </div>
+    </div>
+
+    <div class="page-layout">
+        <!-- ផ្នែកខាងឆ្វេង: ចូលគណនី និងចុះឈ្មោះ -->
+        <aside class="sidebar">
+            <!-- ទម្រង់ចូលគណនី -->
+            <div class="card-box">
+                <h2>ចូលគណនី</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="text" id="loginMobile" placeholder="លេខទូរស័ព្ទ" required />
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="ពាក្យសម្ងាត់" required />
+                    </div>
+                    <button type="submit" class="btn-login">ចូលគណនី</button>
+                </form>
+                <div class="status-msg" id="loginStatus"></div>
+            </div>
+
+            <!-- ទម្រង់ចុះឈ្មោះ -->
+            <div class="card-box">
+                <h2>ចុះឈ្មោះ</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <input type="text" id="regName" placeholder="ឈ្មោះ" required />
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="regMobile" placeholder="លេខទូរស័ព្ទ" required />
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="regPassword" placeholder="ពាក្យសម្ងាត់" required />
+                    </div>
+                    <button type="submit" class="btn-register">ចុះឈ្មោះ</button>
+                </form>
+                <div class="status-msg" id="registerStatus"></div>
+            </div>
+        </aside>
+
+        <!-- ផ្នែកខាងស្តាំ: បញ្ជីអាវ និងមួក (១៨ មុខ) -->
+        <main class="products-panel">
+            <div class="top-bar">
+                <div class="user-badge" id="currentUserBadge">ស្ថានភាព៖ ភ្ញៀវ (ហាងអាវ និងមួក)</div>
+                <button class="cart-btn" id="openCartBtn">🛒 កន្ត្រកអាវ និងមួក (<span id="cartCount">0</span>)</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+        </main>
+    </div>
+
+    <!-- Modal បង្ហាញអាវ និងមួកក្នុងកន្ត្រក -->
+    <div class="modal-backdrop" id="cartModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>កន្ត្រកអាវ និងមួករបស់អ្នក</h3>
+                <button class="close-btn" id="closeCartBtn">&times;</button>
+            </div>
+            <ul class="cart-list" id="cartList"></ul>
+            <div class="cart-total">
+                <span>តម្លៃសរុប៖</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn-clear" id="clearCartBtn">សម្អាតកន្ត្រក</button>
+        </div>
+    </div>
+
+    <footer class="tc-footer">
+        <div class="tc-footer-container">
+            <!-- Brand & About -->
+            <div class="tc-footer-col tc-brand">
+                <h2 class="tc-logo">T-SHIRT <span>CAMBODIA</span></h2>
+                <p class="tc-desc">
+                    Premium cotton streetwear and custom-printed tees crafted in Phnom Penh. Designed for everyday comfort in tropical weather.
+                </p>
+                <div class="tc-socials">
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="TikTok">TT</a>
+                    <a href="#" aria-label="Telegram">TG</a>
+                </div>
+            </div>
+
+            <!-- Shop Links -->
+            <div class="tc-footer-col">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Oversized Tees</a></li>
+                    <li><a href="#">Khmer Heritage Collection</a></li>
+                    <li><a href="#">Custom Bulk Printing</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+
+            <!-- Customer Support -->
+            <div class="tc-footer-col">
+                <h3>Support &amp; Info</h3>
+                <ul>
+                    <li><a href="#">Track Your Order</a></li>
+                    <li><a href="#">Phnom Penh Same-Day Delivery</a></li>
+                    <li><a href="#">25 Provinces Shipping</a></li>
+                    <li><a href="#">Exchange &amp; Return Policy</a></li>
+                    <li><a href="#">Contact Us (Telegram)</a></li>
+                </ul>
+            </div>
+
+            <!-- Store Location & Newsletter -->
+            <div class="tc-footer-col">
+                <h3>Visit &amp; Subscribe</h3>
+                <p class="tc-address">
+                    Street 240, Daun Penh, Phnom Penh, Cambodia<br />
+                    Open Daily: 7:30 AM – 8:30 PM
+                </p>
+                <form class="tc-newsletter">
+                    <input type="email" placeholder="Enter your email" required />
+                    <button type="submit">Join</button>
+                </form>
+                <div class="tc-payments">
+                    <span>We Accept:</span>
+                    <div class="tc-badges">
+                        <span class="badge">KHQR</span>
+                        <span class="badge">ABA</span>
+                        <span class="badge">Wing</span>
+                        <span class="badge">COD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="tc-footer-bottom">
+            <p>&copy; 2026 T-Shirt Cambodia. All rights reserved.</p>
+            <div class="tc-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const wrapper = document.getElementById('marqueeWrapper');
+        const track = document.getElementById('marqueeTrack');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const slowBtn = document.getElementById('slowBtn');
+        const fastBtn = document.getElementById('fastBtn');
+
+        // ចម្លងរូបភាពទាំងអស់បន្ថែម ១ ឈុត ដើម្បីឲ្យរត់បន្តគ្នាគ្មានចន្លោះ
+        track.innerHTML += track.innerHTML;
+
+        let position = 0;
+        let speed = 1.2; // ល្បឿនរត់ (កាន់តែធំ កាន់តែលឿន)
+        let isPaused = false;
+
+        function animate() {
+            if (!isPaused) {
+                position -= speed;
+
+                // ប្រវែងពាក់កណ្តាលនៃ track (គឺប្រវែងឈុតរូបភាពដើម + gap)
+                const halfWidth = track.scrollWidth / 2;
+
+                // ពេលរត់ផុតឈុតទី ១ ឲ្យត្រឡប់មក 0 វិញដោយមិនឃើញដាច់
+                if (Math.abs(position) >= halfWidth) {
+                    position = 0;
+                }
+
+                track.style.transform = `translateX(${position}px)`;
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // ផ្អាកពេលយក Mouse ដាក់ពីលើ ហើយរត់វិញពេលដកចេញ
+        wrapper.addEventListener('mouseenter', () => {
+            isPaused = true;
+        });
+
+        wrapper.addEventListener('mouseleave', () => {
+            if (toggleBtn.dataset.manualPause !== 'true') {
+                isPaused = false;
+            }
+        });
+
+        // ប៊ូតុងផ្អាក / បន្ត
+        toggleBtn.addEventListener('click', () => {
+            isPaused = !isPaused;
+            toggleBtn.dataset.manualPause = isPaused ? 'true' : 'false';
+            toggleBtn.textContent = isPaused ? 'រត់វិញ (Resume)' : 'ផ្អាក (Pause)';
+        });
+
+        // កំណត់ល្បឿន
+        slowBtn.addEventListener('click', () => { speed = 0.6; });
+        fastBtn.addEventListener('click', () => { speed = 3.0; });
+
+        // ចាប់ផ្តើមដំណើរការ
+        animate();
+
+        // ទិន្នន័យអាវ និងមួក ១៨ មុខ
+        const products = [
+            {
+                id: 1,
+                name: "មួកសុវត្ថិភាពពណ៌ខ្មៅ HNJ 103",
+                price: 35.00,
+                image: "/Image/images01.jpg"
+            },
+            {
+                id: 2,
+                name: "មួកសុវត្ថិភាពពណ៌ខ្មៅ HNJ 103",
+                price: 15.00,
+                image: "/Image/images03.jpg"
+            },
+            {
+                id: 3,
+                name: "មួកម៉ូតថ្មី ពណ៌ស និងខ្មៅ",
+                price: 18.00,
+                image: "/Image/images04.jpg"
+            },
+            {
+                id: 4,
+                name: "អាវមូតថ្មីៗរបស់បុរស",
+                price: 42.00,
+                image: "/Image/images13.jpg"
+            },
+            {
+                id: 5,
+                name: "អាវមូតថ្មីៗរបស់បុរស",
+                price: 22.00,
+                image: "/Image/images17.jpg"
+            },
+            {
+                id: 6,
+                name: "អាវសាច់ក្រណាត់ដៃវែង ZARA 4 ពណ៌",
+                price: 24.00,
+                image: "/Image/images18.jpg"
+            },
+            {
+                id: 7,
+                name: "មួកប៉ាក់ពណ៌ប្រផេះ មានខ្សែចង",
+                price: 15.00,
+                image: "/Image/images1.jpg"
+            },
+            {
+                id: 8,
+                name: "មួកម៉ូតថ្មី ពណ៌ស និងខ្មៅ",
+                price: 18.00,
+                image: "/Image/images02.jpg"
+            },
+            {
+                id: 9,
+                name: "មួកបុរសទាន់សម័យ",
+                price: 42.00,
+                image: "/Image/images4.jpg"
+            },
+            {
+                id: 10,
+                name: "អាវធំបុរសស្អាតៗ",
+                price: 22.00,
+                image: "/Image/images14.jpg"
+            },
+            {
+                id: 11,
+                name: "អាវសាច់ក្រណាត់ដៃវែងធំ",
+                price: 24.00,
+                image: "/Image/images016.jpg"
+            },
+            {
+                id: 12,
+                name: "អាវធំបុរសស្អាតៗ",
+                price: 48.00,
+                image: "/Image/images15.jpg"
+            },
+            {
+                id: 13,
+                name: "កាបូបស្ពាយបុរសស្អាត",
+                price: 16.00,
+                image: "/Image/images20.jpg"
+            },
+            {
+                id: 14,
+                name: "កាបូបស្ពាយបុរសស្អាត",
+                price: 26.00,
+                image: "/Image/images21.jpg"
+            },
+            {
+                id: 15,
+                name: "ឈុតអាវធំពណ៌ខ្មៅ",
+                price: 55.00,
+                image: "/Image/images22.jpg"
+            },
+            {
+                id: 16,
+                name: "អាវកីឡាសាច់ក្រណាត់ស្អាតៗ",
+                price: 23.00,
+                image: "/Image/images (5).jpg"
+            },
+            {
+                id: 17,
+                name: "អាវកីឡាសាច់ក្រណាត់ស្អាតៗ",
+                price: 25.00,
+                image: "/Image/images (6).jpg"
+            },
+            {
+                id: 18,
+                name: "មួកបុរសម៉ូតថ្មី",
+                price: 17.00,
+                image: "/Image/images (4).jpg"
+            }
+        ];
+
+        let users = JSON.parse(localStorage.getItem("shirtHatUsers")) || [];
+        let cart = JSON.parse(localStorage.getItem("shirtHatCart")) || [];
+
+        const productsGrid = document.getElementById("productsGrid");
+        const cartCount = document.getElementById("cartCount");
+        const cartModal = document.getElementById("cartModal");
+        const cartList = document.getElementById("cartList");
+        const cartTotal = document.getElementById("cartTotal");
+        const currentUserBadge = document.getElementById("currentUserBadge");
+
+        // បង្ហាញបញ្ជីអាវ និងមួក
+        function renderProducts() {
+            productsGrid.innerHTML = products.map(item => `
+                <div class="product-item">
+                    <div class="product-title">${item.name}</div>
+                    <div class="product-img-box">
+                        <img src="${item.image}" alt="${item.name}" />
+                    </div>
+                    <div class="product-price">តម្លៃ ៖ $${item.price.toFixed(2)}</div>
+                    <button class="btn-add-cart" onclick="addToCart(${item.id})">ដាក់ចូលកន្ត្រក</button>
+                </div>
+            `).join("");
+        }
+
+        // ដាក់អាវ ឬមួកចូលកន្ត្រក
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(c => c.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            saveAndUpdateCart();
+        }
+
+        // លុបអាវ ឬមួកចេញពីកន្ត្រក
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveAndUpdateCart();
+            renderCartModal();
+        }
+
+        // រក្សាទុក និងធ្វើបច្ចុប្បន្នភាពចំនួនអាវ/មួកក្នុងកន្ត្រក
+        function saveAndUpdateCart() {
+            localStorage.setItem("shirtHatCart", JSON.stringify(cart));
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartCount.textContent = totalQty;
+        }
+
+        // បង្ហាញបញ្ជីអាវ និងមួកក្នុង Modal
+        function renderCartModal() {
+            if (cart.length === 0) {
+                cartList.innerHTML = `<li style="justify-content:center; color:#6b7280;">មិនទាន់មានអាវ ឬមួកក្នុងកន្ត្រកទេ</li>`;
+                cartTotal.textContent = "$0.00";
+                return;
+            }
+
+            cartList.innerHTML = cart.map(item => `
+                <li>
+                    <span>${item.name} (x${item.qty})</span>
+                    <span>
+                        <strong>$${(item.price * item.qty).toFixed(2)}</strong>
+                        <button class="remove-item-btn" onclick="removeFromCart(${item.id})">លុប</button>
+                    </span>
+                </li>
+            `).join("");
+
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+        }
+
+        // ទម្រង់ចុះឈ្មោះ
+        document.getElementById("registerForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("regName").value.trim();
+            const mobile = document.getElementById("regMobile").value.trim();
+            const password = document.getElementById("regPassword").value;
+            const statusEl = document.getElementById("registerStatus");
+
+            if (users.some(u => u.mobile === mobile)) {
+                statusEl.style.color = "#dc2626";
+                statusEl.textContent = "លេខទូរស័ព្ទនេះបានចុះឈ្មោះទិញអាវ/មួករួចហើយ!";
+                return;
+            }
+
+            users.push({ name, mobile, password });
+            localStorage.setItem("shirtHatUsers", JSON.stringify(users));
+
+            statusEl.style.color = "#15803d";
+            statusEl.textContent = `បានចុះឈ្មោះ "${name}" ដោយជោគជ័យ!`;
+            this.reset();
+        });
+
+        // ទម្រង់ចូលគណនី
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const mobile = document.getElementById("loginMobile").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const statusEl = document.getElementById("loginStatus");
+
+            const foundUser = users.find(u => u.mobile === mobile && u.password === password);
+            if (foundUser) {
+                statusEl.style.color = "#15803d";
+                statusEl.textContent = `ស្វាគមន៍ការត្រឡប់មកហាងអាវ និងមួក, ${foundUser.name}!`;
+                currentUserBadge.textContent = `គណនី៖ ${foundUser.name}`;
+            } else {
+                statusEl.style.color = "#dc2626";
+                statusEl.textContent = "លេខទូរស័ព្ទ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ!";
+            }
+        });
+
+        // បើក / បិទ Modal កន្ត្រកអាវ និងមួក
+        document.getElementById("openCartBtn").addEventListener("click", () => {
+            renderCartModal();
+            cartModal.classList.add("active");
+        });
+
+        document.getElementById("closeCartBtn").addEventListener("click", () => {
+            cartModal.classList.remove("active");
+        });
+
+        cartModal.addEventListener("click", (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.remove("active");
+            }
+        });
+
+        document.getElementById("clearCartBtn").addEventListener("click", () => {
+            cart = [];
+            saveAndUpdateCart();
+            renderCartModal();
+        });
+
+        // ចាប់ផ្តើមដំណើរការ
+        renderProducts();
+        saveAndUpdateCart();
+    </script>
+</body>
+</html>

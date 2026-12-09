@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — T-Shirt Cambodia</title>
+
+  <!-- Google Fonts: Angkor & Noto Sans Khmer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Angkor&family=Noto+Sans+Khmer:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --tc-crimson: #ff2457;
+      --tc-crimson-dark: #d91443;
+      --tc-cyan: #18ffff;
+      --tc-ink: #111317;
+    }
+
+    body {
+      font-family: "Noto Sans Khmer", system-ui, -apple-system, sans-serif;
+      background-color: #f5f5f7;
+      color: #1e1e24;
+      margin: 0;
+      padding-top: 120px; /* ទុកកន្លែងសម្រាប់ fixed header */
+    }
+
+    header {
+      background-color: #30005a;
+      padding: 10px 0;
+      border-bottom: 2px solid #00ddff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .menu h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      color: #ffffff;
+      animation: glowPulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from {
+        text-shadow:
+          0 0 6px #fffb00,
+          0 0 12px #f18bff;
+      }
+      to {
+        text-shadow:
+          0 0 12px #00e5ff,
+          0 0 24px #9dff00,
+          0 0 36px #f83838;
+      }
+    }
+
+    .Navbar ul {
+      display: flex;
+      gap: 22px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .Navbar ul li {
+      list-style: none;
+    }
+
+    .Navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .Navbar ul li a:hover,
+    .Navbar span:hover {
+      color: #00ddff;
+    }
+
+    .login a {
+      background-color: #ff0000;
+      padding: 7px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    .login a:hover {
+      color: #fff200;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 4px 20px 6px;
+      gap: 6px;
+    }
+
+    .search input[type="text"] {
+      padding: 4px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      max-width: 240px;
+      width: 100%;
+    }
+
+    .search button {
+      background-color: #ff0000;
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .search button:hover {
+      background-color: #00ddff;
+      color: #111317;
+    }
+
+    .tc-about-section {
+      background: linear-gradient(135deg, #ff2e5e 0%, #e11d48 100%);
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+    }
+
+    .tc-pattern-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(30deg, rgba(255, 255, 255, 0.12) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.12) 87.5%, rgba(255, 255, 255, 0.12)),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.12) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.12) 87.5%, rgba(255, 255, 255, 0.12)),
+        linear-gradient(30deg, rgba(255, 255, 255, 0.12) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.12) 87.5%, rgba(255, 255, 255, 0.12)),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.12) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.12) 87.5%, rgba(255, 255, 255, 0.12));
+      background-size: 64px 112px;
+      background-position: left top;
+      pointer-events: none;
+    }
+
+    .tc-eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: rgba(17, 19, 23, 0.25);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .tc-about-title {
+      font-family: "Angkor", serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.65rem);
+      line-height: 1.5;
+      color: #ffffff;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .tc-about-text {
+      font-size: 1.5rem;
+      line-height: 1.7;
+      font-weight: 600;
+      color: rgba(32, 0, 105, 0.95);
+      max-width: 520px;
+    }
+
+    .tc-pill-btn {
+      background-color: var(--tc-cyan);
+      color: var(--tc-ink);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.8rem 1.85rem;
+      border-radius: 999px;
+      border: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    .tc-pill-btn:hover {
+      background-color: #67ffff;
+      color: var(--tc-ink);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .tc-slide-counter {
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .tc-promo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--tc-ink);
+      color: #ffffff;
+      padding: 0.9rem 1.6rem;
+      border-radius: 42% 58% 48% 52% / 55% 45% 55% 45%;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+      animation: tcFloatBadge 3.6s ease-in-out infinite;
+    }
+
+    .tc-promo-label {
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--tc-cyan);
+      line-height: 1.1;
+    }
+
+    .tc-promo-sub {
+      font-size: 0.75rem;
+      color: #e5e7eb;
+      margin-top: 2px;
+    }
+
+    @keyframes tcFloatBadge {
+      0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-5px) rotate(1.5deg);
+      }
+    }
+
+    .tc-photo-arch {
+      height: 500px;
+      border-radius: 190px 28px 28px 28px;
+      overflow: hidden;
+      background-color: #1f232b;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.32);
+      border: 4px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .carousel-fade .carousel-item {
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+    }
+
+    .carousel-fade .carousel-item.active {
+      opacity: 1;
+    }
+
+    .tc-slide-img {
+      object-fit: cover;
+      transform: scale(1.05);
+      transition: transform 2.8s ease-out;
+    }
+
+    .carousel-item.active .tc-slide-img {
+      transform: scale(1);
+    }
+
+    .tc-indicators {
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+
+    .tc-indicators [data-bs-target] {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .tc-ctrl-btn {
+      width: 42px;
+      height: 42px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(17, 19, 23, 0.55);
+      border-radius: 50%;
+      margin: 0 0.7rem;
+    }
+
+    .tc-ctrl-btn:hover {
+      background: rgba(17, 19, 23, 0.85);
+    }
+
+    @media (max-width: 991.98px) {
+      body {
+        padding-top: 155px;
+      }
+
+      .tc-photo-arch {
+        height: 330px;
+        border-radius: 120px 24px 24px 24px;
+      }
+    }
+
+    /* mian section styles */
+
+    .tc-shop-box {
+  width: 100%;
+  display: flex;
+align-items: center;
+justify-content: center;
+  gap: 16px;
+}
+
+.tc-item-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--card-bg);
+  border: 1.5px solid #4a4a4a;
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.tc-item-img {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid #4a4a4a;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.tc-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.tc-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tc-item-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.tc-item-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Solid offset shadow style matching the reference */
+.tc-buy-btn {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: var(--orange-btn);
+  border: 1.5px solid #2b2b2b;
+  border-radius: 10px;
+  box-shadow: 3px 4px 0 #3b3b3b;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.tc-buy-btn:hover {
+  background-color: var(--orange-hover);
+}
+
+.tc-buy-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 2px 0 #3b3b3b;
+}
+
+.tc-bottom-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.tc-action-btn {
+  padding: 11px 12px;
+  font-size: 0.98rem;
+  font-weight: 600;
+    background-color: var(--orange-btn);
+  color: var(--ink);
+  background-color: var(--pink-btn);
+  border: 1.5px solid #f60000;
+  border-radius: 10px;
+  box-shadow: 2px 4px 0 #3b3b3b;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.tc-action-btn:hover {
+  background-color: var(--pink-hover);
+}
+
+.tc-action-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 2px 0 #3b3b3b;
+}
+
+.tc-bottom-actions  {
+   margin-left: 40%;
+    width: 40%;
+    gap: 8px;
+}
+
+/* footer section styles */
+
+.tc-footer {
+  background-color: #111317;
+  color: #d1d5db;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 4rem 1.5rem 1.5rem;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.tc-footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid #262a33;
+}
+
+.tc-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  margin: 0 0 1rem;
+}
+
+.tc-logo span {
+  color: #e11d48; /* Angkor-inspired crimson accent */
+}
+
+.tc-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #9ca3af;
+  margin: 0 0 1.25rem;
+}
+
+.tc-socials {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.tc-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #1f232b;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tc-socials a:hover {
+  background-color: #e11d48;
+  transform: translateY(-2px);
+}
+
+.tc-footer-col h3 {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1.1rem;
+}
+
+.tc-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tc-footer-col ul li {
+  margin-bottom: 0.65rem;
+}
+
+.tc-footer-col ul a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.tc-footer-col ul a:hover {
+  color: #ffffff;
+}
+
+.tc-address {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #9ca3af;
+  margin: 0 0 1rem;
+}
+
+.tc-newsletter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tc-newsletter input {
+  flex: 1;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #2e333d;
+  border-radius: 6px;
+  background-color: #1a1d24;
+  color: #ffffff;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.tc-newsletter input:focus {
+  border-color: #e11d48;
+}
+
+.tc-newsletter button {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #e11d48;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+  transition: background-color 0.2s ease;
+}
+
+.tc-newsletter button:hover {
+  background-color: #be123c;
+}
+
+.tc-payments span {
+  display: block;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-bottom: 0.45rem;
+}
+
+.tc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tc-badges .badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: #1f232b;
+  border: 1px solid #2e333d;
+  color: #f3f4f6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.tc-footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.tc-legal {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.tc-legal a {
+  color: #9ca3af;
+  text-decoration: none;
+}
+
+.tc-legal a:hover {
+  color: #ffffff;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .tc-footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .tc-footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .tc-footer-bottom {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu">
+      <h1>T-Shirt Cambodia</h1>
+      <div class="Navbar">
+        <ul>
+          <li><a href="index.html"><span>EXPLOR</span></a></li>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+          <li><a href="product.html">PRODUCT</a></li>
+          <li><a href="shop.html">SHOP</a></li>
+        </ul>
+      </div>
+      <div class="login">
+        <a href="#login.html">Login</a>
+      </div>
+    </div>
+    <div class="search">
+      <input type="text" placeholder="Search..." />
+      <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="tc-about-section position-relative overflow-hidden">
+    <div class="tc-pattern-bg" aria-hidden="true"></div>
+
+    <div class="container position-relative z-2 py-5">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6 text-white">
+          <span class="tc-eyebrow">ABOUT T-SHIRT CAMBODIA</span>
+
+          <h2 class="tc-about-title mt-2 mb-3">
+            ផលិតឡើងក្នុងរាជធានីភ្នំពេញ សម្រាប់អាវយឺត និងអាវកីឡាប្រចាំថ្ងៃដ៏លេចធ្លោ
+          </h2>
+
+          <p class="tc-about-text mb-4">
+            From breathable heavyweight cotton to custom Khmer-inspired prints and bulk team orders,
+            we turn local ideas into streetwear you can wear across all 25 provinces.
+          </p>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+            <a href="#collections" class="btn tc-pill-btn">
+              Explore Tees
+            </a>
+            <span class="tc-slide-counter" id="slideCounter">01 / 15</span>
+          </div>
+
+          <div class="tc-promo-badge" role="note" aria-label="Cambodia Promo">
+            <span class="tc-promo-label">15% OFF</span>
+            <small class="tc-promo-sub">First Order KHQR</small>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="tc-photo-arch">
+            <div
+              id="tcAboutCarousel"
+              class="carousel slide carousel-fade h-100"
+              data-bs-ride="carousel"
+              data-bs-interval="2500"
+              data-bs-pause="hover"
+            >
+              <!-- 15 Slide Indicators -->
+              <div class="carousel-indicators tc-indicators">
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="9" aria-label="Slide 10"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="10" aria-label="Slide 11"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="11" aria-label="Slide 12"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="12" aria-label="Slide 13"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="13" aria-label="Slide 14"></button>
+                <button type="button" data-bs-target="#tcAboutCarousel" data-bs-slide-to="14" aria-label="Slide 15"></button>
+              </div>
+
+              <!-- 15 Animated Pictures (ដូរ src ទៅតាមរូបពិតរបស់អ្នកពី 1 ដល់ 15) -->
+              <div class="carousel-inner h-100">
+                <div class="carousel-item active h-100">
+                  <img src="/Image/1.png" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 1" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/5-600x600.png" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 2" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/6-600x600.png" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 3" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/download.jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 4" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/image4.png" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 5" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images (1).jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 6" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images.jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 7" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images (8).jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 8" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images (7).jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 9" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images (6).jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 10" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images (5).jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 11" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images (3).jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 12" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images (4).jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 13" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images (3).jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 14" />
+                </div>
+                <div class="carousel-item h-100">
+                  <img src="/Image/images (2).jpg" class="d-block w-100 h-100 tc-slide-img" alt="T-Shirt Cambodia 15" />
+                </div>
+              </div>
+
+              <button
+                class="carousel-control-prev tc-ctrl-btn"
+                type="button"
+                data-bs-target="#tcAboutCarousel"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button
+                class="carousel-control-next tc-ctrl-btn"
+                type="button"
+                data-bs-target="#tcAboutCarousel"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <br>
+
+  <main class="tc-shop-box">
+    <div class="tc-shop-box2">
+                <!-- Card 2 -->
+                <article class="tc-item-card">
+                <img
+                    src="/Image/1.png"
+                    alt="Phnom Penh Cotton Tee"
+                    class="tc-item-img"
+                />
+                <div class="tc-item-details">
+                    <div class="tc-item-header">
+                    <h2 class="tc-item-title">Phnom Penh Cotton Tee</h2>
+                    <span class="tc-item-price">$25</span>
+                    </div>
+                    <button
+                    type="button"
+                    class="tc-buy-btn"
+                    data-product="Phnom Penh Cotton Tee"
+                    data-price="$25"
+                    >
+                    Buy Now
+                    </button>
+                </div>
+            </article>
+        
+        
+            <article class="tc-item-card">
+                <img
+                    src="/Image/6-600x600.png"
+                    alt="Phnom Penh Cotton Tee"
+                    class="tc-item-img"
+                />
+                <div class="tc-item-details">
+                    <div class="tc-item-header">
+                    <h2 class="tc-item-title">Phnom Penh Cotton Tee</h2>
+                    <span class="tc-item-price">$25</span>
+                    </div>
+                    <button
+                    type="button"
+                    class="tc-buy-btn"
+                    data-product="Phnom Penh Cotton Tee"
+                    data-price="$25"
+                    >
+                    Buy Now
+                    </button>
+                </div>
+            </article>  
+        
+            <article class="tc-item-card">
+                <img
+                    src="/Image/images (1).jpg"
+                    alt="Phnom Penh Cotton Tee"
+                    class="tc-item-img"
+                />
+                <div class="tc-item-details">
+                    <div class="tc-item-header">
+                    <h2 class="tc-item-title">Phnom Penh Cotton Tee</h2>
+                    <span class="tc-item-price">$25</span>
+                    </div>
+                    <button
+                    type="button"
+                    class="tc-buy-btn"
+                    data-product="Phnom Penh Cotton Tee"
+                    data-price="$25"
+                    >
+                    Buy Now
+                    </button>
+                </div>
+                </article> 
+            </div>
+
+            
+        <div class="tc-shop-box2">
+                <!-- Card 2 -->
+                <article class="tc-item-card">
+                <img
+                    src="/Image/images (3).jpg"
+                    alt="Phnom Penh Cotton Tee"
+                    class="tc-item-img"
+                />
+                <div class="tc-item-details">
+                    <div class="tc-item-header">
+                    <h2 class="tc-item-title">Phnom Penh Cotton Tee</h2>
+                    <span class="tc-item-price">$25</span>
+                    </div>
+                    <button
+                    type="button"
+                    class="tc-buy-btn"
+                    data-product="Phnom Penh Cotton Tee"
+                    data-price="$25"
+                    >
+                    Buy Now
+                    </button>
+                </div>
+            </article>
+        
+        
+            <article class="tc-item-card">
+                <img
+                    src="/Image/images (4).jpg"
+                    alt="Phnom Penh Cotton Tee"
+                    class="tc-item-img"
+                />
+                <div class="tc-item-details">
+                    <div class="tc-item-header">
+                    <h2 class="tc-item-title">Phnom Penh Cotton Tee</h2>
+                    <span class="tc-item-price">$25</span>
+                    </div>
+                    <button
+                    type="button"
+                    class="tc-buy-btn"
+                    data-product="Phnom Penh Cotton Tee"
+                    data-price="$25">
+                    Buy Now
+                    </button>
+                </div>
+            </article>  
+        
+            <article class="tc-item-card">
+                <img
+                    src="/Image/images (6).jpg"
+                    alt="Phnom Penh Cotton Tee"
+                    class="tc-item-img"
+                />
+                <div class="tc-item-details">
+                    <div class="tc-item-header">
+                    <h2 class="tc-item-title">Phnom Penh Cotton Tee</h2>
+                    <span class="tc-item-price">$25</span>
+                    </div>
+                    <button
+                    type="button"
+                    class="tc-buy-btn"
+                    data-product="Phnom Penh Cotton Tee"
+                    data-price="$25"
+                    >
+                    Buy Now
+                    </button>
+                </div>
+                </article> 
+            </div>
+
+            <!-- Card 3 -->
+            <div class="tc-shop-box2">
+                <!-- Card 2 -->
+                <article class="tc-item-card">
+                    <img
+                        src="/Image/images (12).jpg"
+                        alt="Phnom Penh Cotton Tee"
+                        class="tc-item-img"
+                    />
+                    <div class="tc-item-details">
+                        <div class="tc-item-header">
+                        <h2 class="tc-item-title">Phnom Penh Cotton Tee</h2>
+                        <span class="tc-item-price">$25</span>
+                        </div>
+                        <button
+                        type="button"
+                        class="tc-buy-btn"
+                        data-product="Phnom Penh Cotton Tee"
+                        data-price="$25"
+                        >
+                        Buy Now
+                        </button>
+                    </div>
+                </article>   
+            
+            <article class="tc-item-card">
+                <img
+                    src="/Image/image4.png"
+                    alt="Phnom Penh Cotton Tee"
+                    class="tc-item-img"
+                />
+                <div class="tc-item-details">
+                    <div class="tc-item-header">
+                    <h2 class="tc-item-title">Phnom Penh Cotton Tee</h2>
+                    <span class="tc-item-price">$25</span>
+                    </div>
+                    <button
+                    type="button"
+                    class="tc-buy-btn"
+                    data-product="Phnom Penh Cotton Tee"
+                    data-price="$25"
+                    >
+                    Buy Now
+                    </button>
+                </div>
+            </article>  
+        
+            <article class="tc-item-card">
+                <img
+                    src="/Image/images (10).jpg"
+                    alt="Phnom Penh Cotton Tee"
+                    class="tc-item-img"
+                />
+                <div class="tc-item-details">
+                    <div class="tc-item-header">
+                    <h2 class="tc-item-title">Phnom Penh Cotton Tee</h2>
+                    <span class="tc-item-price">$25</span>
+                    </div>
+                    <button
+                    type="button"
+                    class="tc-buy-btn"
+                    data-product="Phnom Penh Cotton Tee"
+                    data-price="$25"
+                    >
+                    Buy Now
+                    </button>
+                </div>
+            </article> 
+            </div> 
+    </main>
+        
+    
+    <!-- Bottom Action Buttons -->
+    <div class="tc-bottom-actions">
+      <button type="button" class="tc-action-btn" id="contactBtn">
+        Get In Touch
+      </button>
+      <button type="button" class="tc-action-btn" id="helpBtn">
+        Need Help?
+      </button>
+    </div>
+
+    <br>
+
+    <!-- Footer Section -->
+ <footer class="tc-footer">
+  <div class="tc-footer-container">
+    <!-- Brand & About -->
+    <div class="tc-footer-col tc-brand">
+      <h2 class="tc-logo">T-SHIRT <span>CAMBODIA</span></h2>
+      <p class="tc-desc">
+        Premium cotton streetwear and custom-printed tees crafted in Phnom Penh. Designed for everyday comfort in tropical weather.
+      </p>
+      <div class="tc-socials">
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="TikTok">TT</a>
+        <a href="#" aria-label="Telegram">TG</a>
+      </div>
+    </div>
+
+    <!-- Shop Links -->
+    <div class="tc-footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Oversized Tees</a></li>
+        <li><a href="#">Khmer Heritage Collection</a></li>
+        <li><a href="#">Custom Bulk Printing</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Customer Support -->
+    <div class="tc-footer-col">
+      <h3>Support &amp; Info</h3>
+      <ul>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">Phnom Penh Same-Day Delivery</a></li>
+        <li><a href="#">25 Provinces Shipping</a></li>
+        <li><a href="#">Exchange &amp; Return Policy</a></li>
+        <li><a href="#">Contact Us (Telegram)</a></li>
+      </ul>
+    </div>
+
+    <!-- Store Location & Newsletter -->
+    <div class="tc-footer-col">
+      <h3>Visit &amp; Subscribe</h3>
+      <p class="tc-address">
+        Street 240, Daun Penh, Phnom Penh, Cambodia<br />
+        Open Daily: 9:00 AM – 8:00 PM
+      </p>
+      <form class="tc-newsletter">
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit">Join</button>
+      </form>
+      <div class="tc-payments">
+        <span>We Accept:</span>
+        <div class="tc-badges">
+          <span class="badge">KHQR</span>
+          <span class="badge">ABA</span>
+          <span class="badge">Wing</span>
+          <span class="badge">COD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="tc-footer-bottom">
+    <p>&copy; 2026 T-Shirt Cambodia. All rights reserved.</p>
+    <div class="tc-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const carouselEl = document.getElementById("tcAboutCarousel");
+      const counterEl = document.getElementById("slideCounter");
+      if (!carouselEl || !window.bootstrap) return;
+
+      const totalSlides = carouselEl.querySelectorAll(".carousel-item").length;
+      const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
+        interval: 2500,
+        ride: "carousel",
+        pause: "hover"
+      });
+
+      const updateCounter = (index) => {
+        if (!counterEl) return;
+        const current = String(index + 1).padStart(2, "0");
+        const total = String(totalSlides).padStart(2, "0");
+        counterEl.textContent = `${current} / ${total}`;
+      };
+
+      updateCounter(0);
+      carouselEl.addEventListener("slid.bs.carousel", (event) => {
+        updateCounter(event.to);
+      });
+    });
+
+    // script.js mian section
+document.addEventListener("DOMContentLoaded", () => {
+  const buyButtons = document.querySelectorAll(".tc-buy-btn");
+  const contactBtn = document.getElementById("contactBtn");
+  const helpBtn = document.getElementById("helpBtn");
+
+  buyButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const productName = btn.dataset.product;
+      const productPrice = btn.dataset.price;
+
+      alert(
+        `T-Shirt Cambodia\n\nYou selected: ${productName}\nPrice: ${productPrice}\n\n សូមអរគុណ សម្រាប់ការកម៉ង់របស់អ្នក`
+      );
+    });
+  });
+
+  if (contactBtn) {
+    contactBtn.addEventListener("click", () => {
+      alert("Contact T-Shirt Cambodia:\nTelegram / Phone: +855 12 345 678\nLocation: Phnom Penh, Cambodia");
+    });
+  }
+
+  if (helpBtn) {
+    helpBtn.addEventListener("click", () => {
+      alert("Need Help?\n- Sizes: S, M, L, XL, XXL\n- Payment: KHQR, ABA, Wing, Cash on Delivery");
+    });
+  }
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Khmer Tees Cambodia</title>
+  <style>
+    :root {
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --hero-bg-start: #131c26;
+      --hero-bg-end: #0c1218;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --text-light: #e5e7eb;
+      --border-color: #d1d5db;
+      --border-subtle: #e5e7eb;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fffbeb;
+      --accent-border: rgba(245, 158, 11, 0.35);
+      --error: #dc2626;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+      --radius-card: 12px;
+      --radius-input: 6px;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Top Dark Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--hero-bg-start), var(--hero-bg-end));
+      color: #ffffff;
+      padding: 44px 24px 68px;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(120, 72, 18, 0.35);
+      border: 1px solid var(--accent-border);
+      color: #fbbf24;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 600px;
+      color: var(--text-light);
+      font-size: 0.96rem;
+      opacity: 0.92;
+    }
+
+    /* Main Two-Column Section */
+    .container {
+      max-width: 1080px;
+      margin: -34px auto 48px;
+      padding: 0 24px;
+      margin-top: 30px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+    }
+
+    .card h2 {
+      margin: 0 0 22px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Left Column Details */
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .icon-box {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-box svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .info-item h3 {
+      margin: 0 0 2px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .info-item p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border-subtle);
+      margin: 22px 0;
+    }
+
+    .policy-note h3 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .policy-note p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Right Column Form */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .req {
+      color: var(--accent);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-input);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    input.invalid,
+    select.invalid,
+    textarea.invalid {
+      border-color: var(--error);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 104px;
+    }
+
+    .error-msg {
+      display: block;
+      min-height: 18px;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--error);
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-input);
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-submit:active {
+      transform: translateY(1px);
+    }
+
+    .btn-submit svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .status-banner {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-input);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .status-banner.success {
+      display: block;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+
+    .tc-footer {
+  background-color: #111317;
+  color: #d1d5db;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 4rem 1.5rem 1.5rem;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.tc-footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid #262a33;
+}
+
+.tc-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  margin: 0 0 1rem;
+}
+
+.tc-logo span {
+  color: #e11d48; 
+}
+
+.tc-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #9ca3af;
+  margin: 0 0 1.25rem;
+}
+
+.tc-socials {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.tc-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #1f232b;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tc-socials a:hover {
+  background-color: #e11d48;
+  transform: translateY(-2px);
+}
+
+.tc-footer-col h3 {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1.1rem;
+}
+
+.tc-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tc-footer-col ul li {
+  margin-bottom: 0.65rem;
+}
+
+.tc-footer-col ul a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.tc-footer-col ul a:hover {
+  color: #ffffff;
+}
+
+.tc-address {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #9ca3af;
+  margin: 0 0 1rem;
+}
+
+.tc-newsletter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tc-newsletter input {
+  flex: 1;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #2e333d;
+  border-radius: 6px;
+  background-color: #1a1d24;
+  color: #ffffff;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.tc-newsletter input:focus {
+  border-color: #e11d48;
+}
+
+.tc-newsletter button {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #e11d48;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+  transition: background-color 0.2s ease;
+}
+
+.tc-newsletter button:hover {
+  background-color: #be123c;
+}
+
+.tc-payments span {
+  display: block;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-bottom: 0.45rem;
+}
+
+.tc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tc-badges .badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: #1f232b;
+  border: 1px solid #2e333d;
+  color: #f3f4f6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.tc-footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.tc-legal {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.tc-legal a {
+  color: #9ca3af;
+  text-decoration: none;
+}
+
+.tc-legal a:hover {
+  color: #ffffff;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .tc-footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .tc-footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .tc-footer-bottom {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge">Khmer Tees • Phnom Penh, Cambodia</span>
+      <h1>Get in Touch</h1>
+      <p>
+        Questions about sizing, nationwide delivery across Cambodia, or custom bulk t-shirt
+        orders? Send us a message and our team will reply promptly.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="contact-grid">
+      <!-- Left Card: Store & Support Info -->
+      <aside class="card info-card" aria-label="Store and Support Info">
+        <h2>Store &amp; Support Info</h2>
+
+        <div class="info-list">
+          <div class="info-item">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21s7-5.35 7-11.2A7 7 0 0 0 5 9.8C5 15.65 12 21 12 21Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </div>
+            <div>
+              <h3>Showroom Location</h3>
+              <p>Street 315, Toul Kork District, Phnom Penh, Cambodia</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3>Phone &amp; Telegram</h3>
+              <p>+855 12 345 678 (Mon–Sat, 9:00 AM – 6:00 PM ICT)</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="4" width="20" height="16" rx="2.5" />
+                <path d="m22 6-10 7L2 6" />
+              </svg>
+            </div>
+            <div>
+              <h3>Email</h3>
+              <p>pt120@gmail.com</p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="policy-note">
+          <h3>Delivery &amp; Custom Orders</h3>
+          <p>
+            Same-day or next-day courier in Phnom Penh; 1–3 business days to provinces.
+            Bulk screen-printing and DTG orders start at 10 pieces.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Right Card: Contact Form -->
+      <section class="card form-card" aria-label="Send Us a Message">
+        <h2>Send Us a Message</h2>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="req">*</span></label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Your Name"required/>
+              <small class="error-msg" id="fullNameError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="contactInfo">Phone or Email <span class="req">*</span></label>
+              <input
+                type="text"
+                id="contactInfo"
+                name="contactInfo"
+                placeholder="your phone or name@gmail.com"
+                required
+              />
+              <small class="error-msg" id="contactInfoError"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="topic">Topic <span class="req">*</span></label>
+              <select id="topic" name="topic" required>
+                <option value="" selected disabled>Choose a topic...</option>
+                <option value="Sizing & Fit">Sizing &amp; Fit</option>
+                <option value="Delivery & Shipping">Delivery &amp; Shipping</option>
+                <option value="Custom & Bulk Orders">Custom &amp; Bulk Orders</option>
+                <option value="Order Status">Order Status</option>
+                <option value="Other">Other</option>
+              </select>
+              <small class="error-msg" id="topicError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="province">City / Province</label>
+              <select id="province" name="province">
+                <option value="Phnom Penh" selected>Phnom Penh</option>
+                <option value="Siem Reap">Siem Reap</option>
+                <option value="Battambang">Battambang</option>
+                <option value="Sihanoukville (Preah Sihanouk)">Sihanoukville (Preah Sihanouk)</option>
+                <option value="Kampong Cham">Kampong Cham</option>
+                <option value="Kandal">Kandal</option>
+                <option value="Other Province">Other Province</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span class="req">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Tell us about your t-shirt design, quantity, size, or order number..."required></textarea>
+            <small class="error-msg" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 2 11 13" />
+              <path d="M22 2 15 22 11 13 2 9l22-7Z" />
+            </svg>
+            <span>Send Message</span>
+          </button>
+
+          <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+     <footer class="tc-footer">
+  <div class="tc-footer-container">
+    <!-- Brand & About -->
+    <div class="tc-footer-col tc-brand">
+      <h2 class="tc-logo">T-SHIRT <span>CAMBODIA</span></h2>
+      <p class="tc-desc">
+        Premium cotton streetwear and custom-printed tees crafted in Phnom Penh. Designed for everyday comfort in tropical weather.
+      </p>
+      <div class="tc-socials">
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="TikTok">TT</a>
+        <a href="#" aria-label="Telegram">TG</a>
+      </div>
+    </div>
+
+    <!-- Shop Links -->
+    <div class="tc-footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Oversized Tees</a></li>
+        <li><a href="#">Khmer Heritage Collection</a></li>
+        <li><a href="#">Custom Bulk Printing</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Customer Support -->
+    <div class="tc-footer-col">
+      <h3>Support &amp; Info</h3>
+      <ul>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">Phnom Penh Same-Day Delivery</a></li>
+        <li><a href="#">25 Provinces Shipping</a></li>
+        <li><a href="#">Exchange &amp; Return Policy</a></li>
+        <li><a href="#">Contact Us (Telegram)</a></li>
+      </ul>
+    </div>
+
+    <!-- Store Location & Newsletter -->
+    <div class="tc-footer-col">
+      <h3>Visit &amp; Subscribe</h3>
+      <p class="tc-address">
+        Street 240, Daun Penh, Phnom Penh, Cambodia<br />
+        Open Daily: 7:30 AM – 8:30 PM
+      </p>
+      <form class="tc-newsletter">
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit">Join</button>
+      </form>
+      <div class="tc-payments">
+        <span>We Accept:</span>
+        <div class="tc-badges">
+          <span class="badge">KHQR</span>
+          <span class="badge">ABA</span>
+          <span class="badge">Wing</span>
+          <span class="badge">COD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="tc-footer-bottom">
+    <p>&copy; 2026 T-Shirt Cambodia. All rights reserved.</p>
+    <div class="tc-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const statusBanner = document.getElementById("statusBanner");
+
+    const fields = {
+      fullName: {
+        el: document.getElementById("fullName"),
+        errorEl: document.getElementById("fullNameError"),
+        validate(value) {
+          if (!value.trim()) return "Please enter your full name.";
+          return "";
+        },
+      },
+      contactInfo: {
+        el: document.getElementById("contactInfo"),
+        errorEl: document.getElementById("contactInfoError"),
+        validate(value) {
+          const trimmed = value.trim();
+          if (!trimmed) return "Please enter a phone number or email address.";
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          const phoneRegex = /^[+]?[\d\s()-]{7,20}$/;
+          if (!emailRegex.test(trimmed) && !phoneRegex.test(trimmed)) {
+            return "Enter a valid phone number or email address.";
+          }
+          return "";
+        },
+      },
+      topic: {
+        el: document.getElementById("topic"),
+        errorEl: document.getElementById("topicError"),
+        validate(value) {
+          if (!value) return "Please choose a topic.";
+          return "";
+        },
+      },
+      message: {
+        el: document.getElementById("message"),
+        errorEl: document.getElementById("messageError"),
+        validate(value) {
+          if (value.trim().length < 10) {
+            return "Please enter at least 10 characters so our team can help.";
+          }
+          return "";
+        },
+      },
+    };
+
+    function validateField(key) {
+      const field = fields[key];
+      const message = field.validate(field.el.value);
+      field.errorEl.textContent = message;
+      field.el.classList.toggle("invalid", Boolean(message));
+      return !message;
+    }
+
+    Object.keys(fields).forEach((key) => {
+      const { el } = fields[key];
+      const eventName = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(eventName, () => {
+        validateField(key);
+        statusBanner.className = "status-banner";
+        statusBanner.textContent = "";
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const allValid = Object.keys(fields).map(validateField).every(Boolean);
+      if (!allValid) {
+        statusBanner.className = "status-banner";
+        statusBanner.textContent = "";
+        return;
+      }
+
+      const payload = {
+        fullName: fields.fullName.el.value.trim(),
+        contactInfo: fields.contactInfo.el.value.trim(),
+        topic: fields.topic.el.value,
+        province: document.getElementById("province").value,
+        message: fields.message.el.value.trim(),
+      };
+
+      // បង្ហាញ Alert Message ជាមួយព័ត៌មានដែលបានបញ្ចូល
+      alert(
+        "សាររបស់អ្នកត្រូវបានផ្ញើដោយជោគជ័យ!\n\n" +
+        "• ឈ្មោះពេញ (Full Name): " + payload.fullName + "\n" +
+        "• លេខទូរស័ព្ទ ឬ អ៊ីមែល (Phone/Email): " + payload.contactInfo + "\n" +
+        "• ប្រធានបទ (Topic): " + payload.topic + "\n" +
+        "• ខេត្ត/ក្រុង (City/Province): " + payload.province + "\n" +
+        "• សារ (Message): " + payload.message
+      );
+
+      statusBanner.textContent = `Thanks, ${payload.fullName}! Your message about "${payload.topic}" (${payload.province}) has been recorded.`;
+      statusBanner.className = "status-banner success";
+      form.reset();
+      document.getElementById("province").value = "Phnom Penh";});
+  </script>
+</body>
+</html>

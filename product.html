@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ផលិតផល | Khmer Tees កម្ពុជា</title>
+
+  <!-- Google Font: Noto Sans Khmer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-page: #f5f7fa;
+      --hero-start: #131c26;
+      --hero-end: #0c1218;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fffbeb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
+      color: #ffffff;
+      padding: 44px 0 72px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background-color: rgba(120, 72, 18, 0.35);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .main-wrapper {
+      margin-top: -38px;
+      padding-bottom: 60px;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .anim-fade-up {
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    .anim-float:hover .product-img {
+      animation: floatSlow 1.8s ease-in-out infinite;
+    }
+
+    /* Product Cards */
+    .product-card {
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .product-thumb {
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 100%);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 215px;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+
+    .price-tag {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .btn-amber {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-amber:hover,
+    .btn-amber:focus {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-amber:active {
+      transform: scale(0.98);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #ffffff !important;
+    }
+
+    .size-pill {
+      cursor: pointer;
+    }
+
+
+    /* footer Style */
+
+    .tc-footer {
+  background-color: #111317;
+  color: #d1d5db;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 4rem 1.5rem 1.5rem;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.tc-footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid #262a33;
+}
+
+.tc-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  margin: 0 0 1rem;
+}
+
+.tc-logo span {
+  color: #e11d48; 
+}
+
+.tc-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #9ca3af;
+  margin: 0 0 1.25rem;
+}
+
+.tc-socials {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.tc-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #1f232b;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tc-socials a:hover {
+  background-color: #e11d48;
+  transform: translateY(-2px);
+}
+
+.tc-footer-col h3 {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1.1rem;
+}
+
+.tc-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tc-footer-col ul li {
+  margin-bottom: 0.65rem;
+}
+
+.tc-footer-col ul a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.tc-footer-col ul a:hover {
+  color: #ffffff;
+}
+
+.tc-address {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #9ca3af;
+  margin: 0 0 1rem;
+}
+
+.tc-newsletter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tc-newsletter input {
+  flex: 1;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #2e333d;
+  border-radius: 6px;
+  background-color: #1a1d24;
+  color: #ffffff;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.tc-newsletter input:focus {
+  border-color: #e11d48;
+}
+
+.tc-newsletter button {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #e11d48;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+  transition: background-color 0.2s ease;
+}
+
+.tc-newsletter button:hover {
+  background-color: #be123c;
+}
+
+.tc-payments span {
+  display: block;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-bottom: 0.45rem;
+}
+
+.tc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tc-badges .badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: #1f232b;
+  border: 1px solid #2e333d;
+  color: #f3f4f6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.tc-footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.tc-legal {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.tc-legal a {
+  color: #9ca3af;
+  text-decoration: none;
+}
+
+.tc-legal a:hover {
+  color: #ffffff;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .tc-footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .tc-footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .tc-footer-bottom {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Khmer Tees</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#catalog">ផលិតផល</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#custom-banner">កម្ម៉ង់ពិសេស &amp; បោះដុំ</a>
+          </li>
+        </ul>
+        <button
+          class="btn btn-outline-warning btn-sm fw-semibold"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#cartDrawer"
+        >
+          កន្ត្រក (<span id="cartCount">0</span>) • $<span id="cartTotal">0.00</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-banner">
+    <div class="container anim-fade-up">
+      <span class="brand-badge">Khmer Tees • រាជធានីភ្នំពេញ, កម្ពុជា</span>
+      <h1 class="fw-bold mb-2">អាវយឺតពិសេស &amp; កម្ម៉ង់តាមតម្រូវការ</h1>
+      <p class="text-light opacity-75 mb-0" style="max-width: 650px;">
+        អាវយឺតកប្បាសសុទ្ធ 100% ត្រជាក់ស្រួលពាក់ ស័ក្តិសមសម្រាប់អាកាសធាតុកម្ពុជា។
+        អាចកម្ម៉ង់មួយៗជាមួយសេវាដឹកជញ្ជូនរហ័ស ឬកម្ម៉ង់ច្រើនចាប់ពី 10 អាវឡើងទៅ។
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-wrapper" id="catalog">
+    <!-- Filter & Search Bar Card -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mb-4 anim-fade-up">
+      <div class="row g-3 align-items-center justify-content-between">
+        <div class="col-md-auto d-flex flex-wrap gap-2" id="categoryFilters">
+          <button class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-btn active" data-category="all">
+            ទាំងអស់
+          </button>
+          <button class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-btn" data-category="Heritage">
+            បេតិកភណ្ឌ (Heritage)
+          </button>
+          <button class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-btn" data-category="Streetwear">
+            ស្ទីលយុវវ័យ (Streetwear)
+          </button>
+          <button class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-btn" data-category="Bulk & Custom">
+            បោះដុំ &amp; កម្ម៉ង់ពិសេស
+          </button>
+        </div>
+
+        <div class="col-md-4">
+          <input
+            type="search"
+            id="searchInput"
+            class="form-control form-control-sm"
+            placeholder="ស្វែងរកអាវ (ឧ. Angkor, Heavyweight, Crew)..."
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4" id="productGrid"></div>
+
+    <!-- Custom Order Callout -->
+    <section
+      id="custom-banner"
+      class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mt-5 bg-white"
+    >
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge text-bg-warning mb-2">ពុម្ពស៊្រីន &amp; ពុម្ព DTG</span>
+          <h2 class="h4 fw-bold mb-2">ត្រូវការអាវយឺតសម្រាប់ក្រុម ព្រឹត្តិការណ៍ ឬប្រេនផ្ទាល់ខ្លួន?</h2>
+          <p class="text-muted mb-0">
+            ការកម្ម៉ង់ច្រើនចាប់ផ្តើមពី 10 អាវឡើងទៅ ដោយដឹកជញ្ជូនក្នុងថ្ងៃឬថ្ងៃបន្ទាប់នៅភ្នំពេញ និង 1–3
+            ថ្ងៃធ្វើការសម្រាប់តាមបណ្តាខេត្ត។
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <button class="btn btn-amber px-4 py-2" id="quickQuoteBtn">
+            ស្នើសុំតម្លៃបោះដុំរហ័ស
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="modalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="p-3 rounded-3 bg-light d-flex justify-content-center mb-3" id="modalArt"></div>
+          <p class="text-muted small mb-3" id="modalDesc"></p>
+
+          <label class="form-label fw-semibold small">ជ្រើសរើសទំហំ (Size)</label>
+          <div class="d-flex gap-2 mb-3" id="modalSizes">
+            <button type="button" class="btn btn-outline-dark btn-sm size-option active">S</button>
+            <button type="button" class="btn btn-outline-dark btn-sm size-option">M</button>
+            <button type="button" class="btn btn-outline-dark btn-sm size-option">L</button>
+            <button type="button" class="btn btn-outline-dark btn-sm size-option">XL</button>
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+            <span class="price-tag" id="modalPrice"></span>
+            <button type="button" class="btn btn-amber" id="modalAddBtn">ដាក់ចូលកន្ត្រក</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold">កន្ត្រកកម្ម៉ង់របស់អ្នក</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+      <div id="cartItems" class="vstack gap-3">
+        <p class="text-muted small text-center my-4">កន្ត្រករបស់អ្នកបច្ចុប្បន្នទទេ។</p>
+      </div>
+      <div class="border-top pt-3 mt-4">
+        <div class="d-flex justify-content-between fw-bold mb-3">
+          <span>សរុបបណ្តោះអាសន្ន</span>
+          <span>$<span id="drawerTotal">0.00</span></span>
+        </div>
+        <button class="btn btn-amber w-100" id="checkoutBtn">បញ្ជាក់ការកម្ម៉ង់</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Footer -->
+
+   <footer class="tc-footer">
+  <div class="tc-footer-container">
+    <!-- Brand & About -->
+    <div class="tc-footer-col tc-brand">
+      <h2 class="tc-logo">T-SHIRT <span>CAMBODIA</span></h2>
+      <p class="tc-desc">
+        Premium cotton streetwear and custom-printed tees crafted in Phnom Penh. Designed for everyday comfort in tropical weather.
+      </p>
+      <div class="tc-socials">
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="TikTok">TT</a>
+        <a href="#" aria-label="Telegram">TG</a>
+      </div>
+    </div>
+
+    <!-- Shop Links -->
+    <div class="tc-footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Oversized Tees</a></li>
+        <li><a href="#">Khmer Heritage Collection</a></li>
+        <li><a href="#">Custom Bulk Printing</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Customer Support -->
+    <div class="tc-footer-col">
+      <h3>Support &amp; Info</h3>
+      <ul>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">Phnom Penh Same-Day Delivery</a></li>
+        <li><a href="#">25 Provinces Shipping</a></li>
+        <li><a href="#">Exchange &amp; Return Policy</a></li>
+        <li><a href="#">Contact Us (Telegram)</a></li>
+      </ul>
+    </div>
+
+    <!-- Store Location & Newsletter -->
+    <div class="tc-footer-col">
+      <h3>Visit &amp; Subscribe</h3>
+      <p class="tc-address">
+        Street 240, Daun Penh, Phnom Penh, Cambodia<br />
+        Open Daily: 7:30 AM – 8:30 PM
+      </p>
+      <form class="tc-newsletter">
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit">Join</button>
+      </form>
+      <div class="tc-payments">
+        <span>We Accept:</span>
+        <div class="tc-badges">
+          <span class="badge">KHQR</span>
+          <span class="badge">ABA</span>
+          <span class="badge">Wing</span>
+          <span class="badge">COD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="tc-footer-bottom">
+    <p>&copy; 2026 T-Shirt Cambodia. All rights reserved.</p>
+    <div class="tc-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const categoryLabels = {
+      Heritage: "បេតិកភណ្ឌ",
+      Streetwear: "ស្ទីលយុវវ័យ",
+      "Bulk & Custom": "បោះដុំ & កម្ម៉ង់ពិសេស",
+    };
+
+    // ដូរ path ឬ URL ក្នុង "image" ទៅជារូបភាពអាវពិតរបស់អ្នក
+    const products = [
+      {
+        id: 1,
+        name: "អាវយឺត Angkor Sunrise Classic",
+        category: "Heritage",
+        price: 12.5,
+        image: "/Image/6-600x600.png",
+        desc: "សាច់កប្បាសទន់ 220gsm ខ្យល់ចេញចូលល្អ ជាមួយរូបនិមិត្តសញ្ញាថ្ងៃរះបែបសាមញ្ញ។",
+      },
+      {
+        id: 2,
+        name: "អាវយឺត Mekong Heavyweight Boxy",
+        category: "Streetwear",
+        price: 16.0,
+        image: "/Image/image4.png",
+        desc: "ទម្រង់ធូរស្បើយ ស្មាទម្លាក់ ពណ៌ធ្យូងចាស់ ជាមួយពុម្ពពណ៌លឿងទុំច្បាស់ល្អ។",
+      },
+      {
+        id: 3,
+        name: "អាវយឺត Phnom Penh Studio Crew",
+        category: "Streetwear",
+        price: 14.0,
+        image: "/Image/1.png",
+        desc: "អាវពាក់ប្រចាំថ្ងៃពណ៌ខ្សាច់កក់ក្តៅ ពាក់ស្រួលពេញមួយថ្ងៃ និងរក្សាទម្រង់បានល្អ។",
+      },
+      {
+        id: 4,
+        name: "កញ្ចប់កម្ម៉ង់ច្រើន (10+ អាវ)",
+        category: "Bulk & Custom",
+        price: 9.5,
+        image: "/Image/images (5).jpg",
+        desc: "តម្លៃក្នុងមួយអាវសម្រាប់ការកម្ម៉ង់ 10 អាវឡើងទៅ ពុម្ពស៊្រីន ឬ DTG សម្រាប់កម្មវិធី និងក្រុម។",
+      },
+
+        {
+        id: 1,
+        name: "អាវយឺត Angkor Sunrise Classic",
+        category: "Heritage",
+        price: 12.5,
+        image: "/Image/images.jpg",
+        desc: "សាច់កប្បាសទន់ 220gsm ខ្យល់ចេញចូលល្អ ជាមួយរូបនិមិត្តសញ្ញាថ្ងៃរះបែបសាមញ្ញ។",
+      },
+      {
+        id: 2,
+        name: "អាវយឺត Mekong Heavyweight Boxy",
+        category: "Streetwear",
+        price: 16.0,
+        image: "/Image/images (4).jpg",
+        desc: "ទម្រង់ធូរស្បើយ ស្មាទម្លាក់ ពណ៌ធ្យូងចាស់ ជាមួយពុម្ពពណ៌លឿងទុំច្បាស់ល្អ។",
+      },
+      {
+        id: 3,
+        name: "អាវយឺត Phnom Penh Studio Crew",
+        category: "Streetwear",
+        price: 14.0,
+        image: "/Image/images3.webp",
+        desc: "អាវពាក់ប្រចាំថ្ងៃពណ៌ខ្សាច់កក់ក្តៅ ពាក់ស្រួលពេញមួយថ្ងៃ និងរក្សាទម្រង់បានល្អ។",
+      },
+      {
+        id: 4,
+        name: "កញ្ចប់កម្ម៉ង់ច្រើន (10+ អាវ)",
+        category: "Bulk & Custom",
+        price: 9.5,
+        image: "/Image/images (12).jpg",
+        desc: "តម្លៃក្នុងមួយអាវសម្រាប់ការកម្ម៉ង់ 10 អាវឡើងទៅ ពុម្ពស៊្រីន ឬ DTG សម្រាប់កម្មវិធី និងក្រុម។",
+      },
+
+        {
+        id: 1,
+        name: "អាវយឺត Angkor Sunrise Classic",
+        category: "Heritage",
+        price: 12.5,
+        image: "/Image/suri.jpg",
+        desc: "សាច់កប្បាសទន់ 220gsm ខ្យល់ចេញចូលល្អ ជាមួយរូបនិមិត្តសញ្ញាថ្ងៃរះបែបសាមញ្ញ។",
+      },
+      {
+        id: 2,
+        name: "អាវយឺត Mekong Heavyweight Boxy",
+        category: "Streetwear",
+        price: 16.0,
+        image: "/Image/images (11).jpg",
+        desc: "ទម្រង់ធូរស្បើយ ស្មាទម្លាក់ ពណ៌ធ្យូងចាស់ ជាមួយពុម្ពពណ៌លឿងទុំច្បាស់ល្អ។",
+      },
+      {
+        id: 3,
+        name: "អាវយឺត Phnom Penh Studio Crew",
+        category: "Streetwear",
+        price: 14.0,
+        image: "/Image/images (10).jpg",
+        desc: "អាវពាក់ប្រចាំថ្ងៃពណ៌ខ្សាច់កក់ក្តៅ ពាក់ស្រួលពេញមួយថ្ងៃ និងរក្សាទម្រង់បានល្អ។",
+      },
+      {
+        id: 4,
+        name: "កញ្ចប់កម្ម៉ង់ច្រើន (10+ អាវ)",
+        category: "Bulk & Custom",
+        price: 9.5,
+        image: "/Image/images (9).jpg",
+        desc: "តម្លៃក្នុងមួយអាវសម្រាប់ការកម្ម៉ង់ 10 អាវឡើងទៅ ពុម្ពស៊្រីន ឬ DTG សម្រាប់កម្មវិធី និងក្រុម។",
+      },
+    ];
+    
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let selectedProduct = null;
+    let selectedSize = "S";
+    const cart = [];
+
+    const productGrid = document.getElementById("productGrid");
+    const modal = new bootstrap.Modal(document.getElementById("productModal"));
+
+    function renderProducts() {
+      const filtered = products.filter((item) => {
+        const matchesCat = activeCategory === "all" || item.category === activeCategory;
+        const matchesSearch =
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.desc.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        productGrid.innerHTML = `
+          <div class="col-12">
+            <div class="alert alert-light border text-center py-4">
+              រកមិនឃើញអាវយឺតដែលត្រូវគ្នាទេ។ សូមសាកល្បងពាក្យគន្លឹះ ឬតម្រងផ្សេង។
+            </div>
+          </div>`;
+        return;
+      }
+
+      productGrid.innerHTML = filtered
+        .map(
+          (p, idx) => `
+          <div class="col-sm-6 col-lg-3 anim-fade-up" style="animation-delay: ${idx * 70}ms;">
+            <div class="card product-card anim-float">
+              <div class="product-thumb">
+                <span class="badge text-bg-dark position-absolute top-0 start-0 m-3">${categoryLabels[p.category] || p.category}</span>
+                <img src="${p.image}" alt="${p.name}" class="product-img" />
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title fw-bold fs-6 mb-1">${p.name}</h5>
+                <p class="card-text text-muted small flex-grow-1">${p.desc}</p>
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                  <span class="price-tag">$${p.price.toFixed(2)}</span>
+                  <div class="d-flex gap-1">
+                    <button
+                      class="btn btn-outline-secondary btn-sm"
+                      onclick="openQuickView(${p.id})"
+                    >
+                      លម្អិត
+                    </button>
+                    <button
+                      class="btn btn-amber btn-sm"
+                      onclick="addToCart(${p.id}, 'M')"
+                    >
+                      + ដាក់កន្ត្រក
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    window.openQuickView = function (id) {
+      const item = products.find((p) => p.id === id);
+      if (!item) return;
+      selectedProduct = item;
+      selectedSize = "S";
+
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalArt").innerHTML = `
+        <img
+          src="${item.image}"
+          alt="${item.name}"
+          class="img-fluid rounded-3"
+          style="max-height: 240px; object-fit: cover;"
+        />
+      `;
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("modalPrice").textContent = `$${item.price.toFixed(2)}`;
+
+      document.querySelectorAll(".size-option").forEach((btn, i) => {
+        btn.classList.toggle("active", i === 0);
+      });
+
+      modal.show();
+    };
+
+    document.querySelectorAll(".size-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".size-option").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSize = btn.textContent.trim();
+      });
+    });
+
+    document.getElementById("modalAddBtn").addEventListener("click", () => {
+      if (selectedProduct) {
+        addToCart(selectedProduct.id, selectedSize);
+        modal.hide();
+      }
+    });
+
+    window.addToCart = function (id, size = "M") {
+      const item = products.find((p) => p.id === id);
+      if (!item) return;
+
+      const existing = cart.find((c) => c.id === id && c.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, size, qty: 1 });
+      }
+
+      updateCartUI();
+      alert(`បានដាក់ "${item.name}" (ទំហំ ${size}) ចូលក្នុងកន្ត្រករួចរាល់!`);
+    };
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
+
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = total.toFixed(2);
+      document.getElementById("drawerTotal").textContent = total.toFixed(2);
+
+      const cartItemsEl = document.getElementById("cartItems");
+      if (!cart.length) {
+        cartItemsEl.innerHTML = `<p class="text-muted small text-center my-4">កន្ត្រករបស់អ្នកបច្ចុប្បន្នទទេ។</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart
+        .map(
+          (item, index) => `
+          <div class="d-flex justify-content-between align-items-center border rounded-3 p-2">
+            <div>
+              <div class="fw-semibold small">${item.name}</div>
+              <div class="text-muted" style="font-size: 0.78rem;">
+                ទំហំ ${item.size} × ${item.qty} — $${(item.price * item.qty).toFixed(2)}
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${index})">✕</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    window.removeItem = function (index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    };
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) {
+        alert("កន្ត្រករបស់អ្នកទទេ។");
+        return;
+      }
+      const summary = cart
+        .map((i) => `- ${i.name} (ទំហំ ${i.size}) x${i.qty} = $${(i.price * i.qty).toFixed(2)}`)
+        .join("\n");
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
+
+      alert(`សេចក្តីសង្ខេបការកម្ម៉ង់:\n\n${summary}\n\nសរុបទាំងអស់: $${total}`);
+      cart.length = 0;
+      updateCartUI();
+    });
+
+    document.getElementById("quickQuoteBtn").addEventListener("click", () => {
+      alert(
+        "ការកម្ម៉ង់បោះដុំ (10+ អាវ):\nទំនាក់ទំនង +855 12 345 678 ឬ support@khmertees.example.com ដោយផ្ញើរូបឌីហ្សាញ ចំនួនតាមទំហំ និងទីក្រុង/ខេត្ត។"
+      );
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
